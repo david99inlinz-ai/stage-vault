@@ -1,0 +1,14 @@
+Stage Vault, Copyright (c) 2027 Stage Vault contributors.
+
+Original report and code context
+ML4SCI/DeepLense-AI-Scientist
+Copyright (c) 2026 Pranath Reddy Kumbam
+https://github.com/ML4SCI/DeepLense-AI-Scientist/issues/1339
+https://github.com/ML4SCI/DeepLense-AI-Scientist/blob/a23a3243d0016e86f749d4acdd31c7f825c86ae0/scripts/run_paper_experiment.py
+https://github.com/ML4SCI/DeepLense-AI-Scientist/blob/a23a3243d0016e86f749d4acdd31c7f825c86ae0/LICENSE
+
+The MIT license and upstream copyright are included in LICENSE.
+phase-c.patch changes the failure path of the pinned report writer.
+replay_report.py exercises selected lines of a user-supplied pinned copy.
+The independent CLI and its tests have no dependency on the upstream project.
+No affiliation or endorsement is implied.

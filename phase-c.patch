@@ -1,0 +1,33 @@
+--- a/scripts/run_paper_experiment.py
++++ b/scripts/run_paper_experiment.py
+@@ -298,7 +298,29 @@
+ 
+     # ---------- Phase C: the single test evaluation ----------
+     t0 = time.monotonic()
+-    test_results = final_test_evaluation(args.test_root, classes, arms_final)
++    try:
++        test_results = final_test_evaluation(args.test_root, classes, arms_final)
++    except Exception as exc:
++        timings["phase_c_s"] = round(time.monotonic() - t0, 1)
++        timings["total_s"] = round(sum(v for k, v in timings.items() if k != "total_s"), 1)
++        error_class = type(exc).__name__
++        traceback.print_exception(exc)
++        partial = {
++            "llm": llm_id,
++            "search": result.model_dump(mode="json"),
++            "arms": {
++                arm: {
++                    "final": info,
++                    "trajectory": arm_states[arm].model_dump(
++                        mode="json", exclude=_TRAJECTORY_EXCLUDE
++                    ),
++                }
++                for arm, info in arms_final.items()
++            },
++            "failed_phase": "test_evaluation",
++            "timings_s": timings,
++        }
++        return _save_partial(out, partial, error_class, f"test evaluation failed ({error_class})")
+     timings["phase_c_s"] = round(time.monotonic() - t0, 1)
+     timings["total_s"] = round(sum(v for k, v in timings.items() if k != "total_s"), 1)
+ 
